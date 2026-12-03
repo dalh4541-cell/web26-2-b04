@@ -5,10 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jQuery Basic</title>
-    
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.box').css({
+                float: 'left',
+                margin:10,
+                width:100,
+                height:100,
+                backgroundColor: 'red'
+            });
+        });
+    </script>
 </head>
 
-<body> 
+<body>
     <h4>3.2스타일 조작</h4>
     <ol>
         <li>속성 값을 입력해 속성 지정하기</li>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>KOREA TRAVEL</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".outer-menu-item").hover(function () {
+                $(this).find(".inner-menu").show();
+            }, function () {
+                $(this).find(".inner-menu").hide();
+            });
+        });     
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        .pull-left {
+            float: left;
+        }
+
+        .pull-right {
+            float: right;
+        }
+
+        body {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #F8F9F7;
+            background-image: url("https://www.telltrip.com/wp-content/uploads/2025/03/Goesan-gun-spring-travel-destination53.jpg");
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            background-attachment: fixed;
+            background-position: bottom;
+            box-sizing: border-box;
+        }
+
+        #page-wrapper {
+            background: white;
+            margin: 40px 0;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+        }
+
+        #main-header {
+            padding: 40px 50px;
+        }
+
+        .master-title {
+            font-size: 30px;
+            color: #181818;
+        }
+
+        .master-description {
+            font-size: 15px;
+            font-weight: 500;
+            color: #383838;
+        }
+
+        #main-navigation {
+            border-top: 1px solid #C8C8C8;
+            border-bottom: 1px solid #C8C8C8;
+            margin-bottom: 20px;
+            height: 40px;
+        }
+
+        .outer-menu-item {
+            float: left;
+            position: relative;
+        }
+
+        .outer-menu-item:hover {
+            background: black;
+            color: white;
+        }
+
+        .menu-title {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            padding: 5px 20px;
+        }
+
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .inner-menu-item>a {
+            display: block;
+            padding: 5px 10px;
+            color: black;
+        }
+
+        .inner-menu-item>a:hover {
+            background: black;
+            color: white;
+        }
+
+        .search-bar {
+            height: 26px;
+            padding: 7px;
+        }
+
+        .input-search {
+
+            display: block;
+            float: left;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            border-radius: 15px 0 0 15px;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            width: 120px;
+            height: 24px;
+            padding: 0 0 0 10px;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        .input-search:focus {
+            border-color: rgba(82, 168, 236, 0.8);
+            outline: 0;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 50px;
+            height: 26px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid #CCCCCC;
+            margin-left: -1px;
+            vertical-align: top;
+            display: inline-block;
+        }
+
+        #content {
+            overflow: hidden;
+        }
+
+        #main-section {
+            float: left;
+            width: 710px;
+        }
+
+        #main-aside {
+            float: right;
+            width: 200px;
+            background: #F8F9F7;
+            padding: 10px;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+
+        article {
+            padding: 0 10px 20px 10px;
+            border-bottom: 1px solid #C8C8C8;
+        }
+
+        .article-header {
+            padding: 20px 0;
+        }
+
+        .article-title {
+            font-size: 25px;
+            font-weight: 500;
+            padding-bottom: 10px;
+        }
+
+        .article-date {
+            font-size: 13px;
+        }
+
+        .article-body {
+            font-size: 14px;
+        }
+
+        .aside-list {
+            padding: 10px 0 30px 0;
+        }
+
+        .aside-list>h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .aside-list li a {
+            margin-left: 8px;
+            font-size: 13px;
+            color: #6C6C6C;
+        }
+
+        .master-title {
+            font-size: 48px;
+            color: #354B40;
+            font-weight: bold;
+        }
+
+        .master-description {
+            font-size: 28px;
+            color: #4b5848;
+            margin-top: 10px;
+        }
+
+
+        #main-navigation {
+            border-top: 1px solid #DDDDDD;
+            border-bottom: 1px solid #DDDDDD;
+            height: 40px;
+        }
+
+        .menu-title {
+            cursor: pointer;
+            color: #444444;
+            font-size: 14px;
+        }
+
+
+        .section-header {
+            padding: 15px 10px 25px;
+        }
+
+        .section-header h2 {
+            font-size: 23px;
+            color: #354B40;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #888888;
+            margin-top: 8px;
+        }
+
+        #favorite-list li {
+            margin: 10px 0;
+            font-size: 13px;
+            color: #666666;
+        }
+
+        #place-list {
+            padding: 10px;
+        }
+
+
+        .place-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #DDDDDD;
+        }
+
+
+        .place-item h3 {
+            font-size: 22px;
+            color: #354B40;
+            margin-bottom: 10px;
+        }
+
+
+        .place-item img {
+            display: block;
+            width: 80%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+
+        .place-item p {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+
+        .favorite-button {
+            display: block;
+            margin-top: 10px;
+            padding: 8px 15px;
+
+            border: 1px solid #CCCCCC;
+            background: white;
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .favorite-button:hover {
+            background: #354B40;
+            color: white;
+        }
+
+        #favorite-list {
+            margin-top: 15px;
+        }
+
+        #favorite-list li {
+            margin: 12px 0;
+            font-size: 13px;
+            color: #555555;
+        }
+
+
+        #favorite-list button {
+            margin-left: 5px;
+            padding: 3px 6px;
+            cursor: pointer;
+        }
+
+
+
+        .menu-title {
+            cursor: pointer;
+        }
+
+
+        .search-result {
+            color: #888888;
+            padding: 10px;
+        }
+
+        @media screen and (max-width: 768px) {
+
+            body {
+                width: 100%;
+                padding: 10px;
+            }
+
+            #main-header {
+                width: 100%;
+            }
+
+            #main-navigation {
+                width: 100%;
+            }
+
+            #content {
+                width: 100%;
+                overflow: hidden;
+            }
+
+            #main-section {
+                width: 100%;
+                float: none;
+            }
+
+            #main-aside {
+                width: 100%;
+                float: none;
+                margin-top: 20px;
+            }
+
+            .place-item {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .place-item img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+    <script></script>
+    <script></script>
+
+
+
+</head>
+
+<body>
+    <div id="page-wrapper">
+        <header id="main-header">
+            <hgroup>
+                <h1 class="master-title">TRAVEL : KOREA</h1>
+                <h2 class="master-description">한국 국내 여행지 추천</h2>
+            </hgroup>
+        </header>
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title" onclick="showRegion('수도권')">
+                            수도권(경기도 포함)
+                        </span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="서울">서울</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="경기도">경기도</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title" onclick="showRegion('중부지방')">
+                            중부지방
+                        </span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="강원도">강원도</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="충청도">충청도</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="대전">대전</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title" onclick="showRegion('남부지방')">
+                            남부지방
+                        </span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="경상도">경상도</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="전라도">전라도</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="대구">대구</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="광주">광주</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="부산">부산</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="울산">울산</a>
+                            </li>
+                            <li class="inner-menu-item">
+                                <a href="#" data-region="제주도">제주도</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form onsubmit="return false;">
+                        <input type="text" id="search-input" class="input-search" placeholder="여행지 검색">
+
+                        <button type="button" class="input-search-submit" onclick="searchPlaces()">검색</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <div id="content">
+
+            <section id="main-section">
+
+                <article>
+                    <div class="article-header">
+                        <h1 id="region-title">추천 국내 여행지</h1>
+                        <p>가보고 싶은 국내 여행지를 찾아보세요.</p>
+                    </div>
+
+
+                    <div id="place-list">
+                    </div>
+
+                </article>
+
+            </section>
+
+            <aside id="main-aside">
+
+                <div class="aside-list">
+
+                    <h3>♥ 마음에 드는 여행지 저장 리스트</h3>
+
+                    <ul id="favorite-list">
+                        <li>저장한 여행지가 없습니다.</li>
+                    </ul>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer id="main-footer">
+            <a href="#">2026100269 김다솔</a>
+        </footer>
+    </div>
+
+    <script>
+        const places = [
+            {
+                name: "경복궁",
+                region: "서울",
+                description: "조선 시대의 대표 궁궐로, 아름다운 전통 건축물과 넓은 궁궐 정원을 둘러볼 수 있는 서울의 대표 관광지입니다.",
+                image: "https://www.kh.or.kr/jnrepo/namo/img/images/000045/20230405103334542_MPZHA77B.jpg"
+            },
+            {
+                name: "수원화성",
+                region: "경기도",
+                description: "조선 정조 시대에 건설된 성곽으로, 웅장한 성문과 성곽길을 따라 산책하기 좋은 경기도 대표 관광지입니다.",
+                image: "https://image.kkday.com/v2/image/get/c_fill%2Ch_800%2Cq_55%2Ct_webp%2Cw_1240/s1.kkday.com/product_287150/20250604061650_Tx2Cm/jpg"
+            },
+            {
+                name: "남이섬",
+                region: "강원도",
+                description: "아름다운 나무길과 자연경관으로 유명하며, 사계절마다 다른 풍경을 감상할 수 있는 강원도 대표 관광지입니다.",
+                image: "https://img.freepik.com/free-photo/autumn-with-ginkgo-tree-in-nami-island-korea_335224-317.jpg?w=1480&t=st=1701911850~exp=1701912450~hmac=3cec3c14c498e01bb1a91b8165c656e21d2395143457fc5c9b8f5279fb82d3f1"
+            },
+            {
+                name: "단양 도담삼봉",
+                region: "충청도",
+                description: "남한강 한가운데 솟아 있는 세 개의 봉우리가 특징이며, 독특한 자연경관과 아름다운 강의 풍경을 감상할 수 있는 충청도 대표 관광지입니다.",
+                image: "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202604/04/551814-FVTtm12/20260404232454826ckdx.png"
+            },
+            {
+                name: "장태산 자연휴양림",
+                region: "대전",
+                description: "울창한 메타세쿼이아 숲이 특징인 곳으로, 숲길과 스카이웨이를 걸으며 자연을 즐길 수 있는 대전의 대표 관광지입니다.",
+                image: "https://www.telltrip.com/wp-content/uploads/2025/08/daejeon-jangtaesan-forest-metasequoia-skywalk-lake-trail1.jpg"
+            },
+            {
+                name: "불국사",
+                region: "경상도",
+                description: "신라 시대의 대표적인 사찰이자 유네스코 세계문화유산으로, 한국의 전통 불교 건축미를 감상할 수 있는 경상도의 대표 관광지입니다.",
+                image: "https://cdn.ibulgyo.com/news/photo/202601/434899_463545_4956.jpg"
+            },
+            {
+                name: "전주 한옥마을",
+                region: "전라도",
+                description: "전통 한옥이 모여 있는 관광지로, 한복 체험과 전통 음식, 다양한 문화 체험을 즐길 수 있는 전라도의 대표 관광지입니다.",
+                image: "https://ktrip.blogsailing.com/wp-content/uploads/2026/02/3479250_image2_1.jpg"
+            },
+            {
+                name: "서문시장",
+                region: "대구",
+                description: "대구의 대표적인 전통시장으로, 다양한 먹거리와 특색 있는 시장 분위기를 경험할 수 있는 대구의 대표 관광지입니다.",
+                image: "https://img1.newsis.com/2023/03/31/NISI20230331_0001231053_web.jpg"
+            },
+            {
+                name: "무등산 국립공원",
+                region: "광주",
+                description: "광주의 대표적인 자연 명소로, 아름다운 산세와 주상절리 등 독특한 자연경관을 감상할 수 있는 광주의 대표 관광지입니다.",
+                image: "https://tour.gwangju.go.kr/uploads/editor/user/2025/02/img_blog1_3.jpg"
+            },
+            {
+                name: "해운대 해수욕장",
+                region: "부산",
+                description: "부산을 대표하는 해변으로, 넓은 백사장과 푸른 바다, 주변의 다양한 관광시설을 함께 즐길 수 있는 부산의 대표 관광지입니다.",
+                image: "https://cdn.solnews.co.kr/news/photo/202506/81022_81577_3750.jpg"
+            },
+            {
+                name: "해운대 해수욕장",
+                region: "울산",
+                description: "푸른 동해 바다와 기암괴석이 어우러진 해안공원으로, 출렁다리와 해안 산책로가 유명한 울산의 대표 관광지입니다.",
+                image: "https://cdn.ulsanpress.net/news/photo/202303/500301_200197_4735.jpg"
+            },
+            {
+                name: "성산일출봉",
+                region: "제주도",
+                description: "바다 위로 솟아오른 화산 지형이 특징인 제주도의 대표 명소로, 웅장한 자연경관을 감상할 수 있는 제주도의 대표 관광지입니다.",
+                image: "https://cdn.thejejupeople.com/news/photo/202211/1262_1180_2446.jpg"
+            }
+        ];
+
+
+
+        let favorites = JSON.parse(
+            localStorage.getItem("travelFavorites")
+        ) || [];
+
+
+
+        let currentRegion = "전체";
+
+
+
+        const regionGroups = {
+            "수도권": ["서울", "경기도"],
+            "중부지방": ["강원도", "충청도", "대전"],
+            "남부지방": ["경상도", "전라도", "대구", "광주", "부산", "울산", "제주도"]
+        };
+
+
+
+        function showRegion(region) {
+
+            currentRegion = region;
+
+            let filteredPlaces;
+
+            if (region === "전체") {
+                filteredPlaces = places;
+            }
+            else if (regionGroups[region]) {
+                filteredPlaces = places.filter(place =>
+                    regionGroups[region].includes(place.region)
+                );
+            }
+            else {
+                filteredPlaces = places.filter(place =>
+                    place.region === region
+                );
+            }
+
+            document.getElementById("region-title").textContent =
+                region === "전체" ? "추천 국내 여행지" : region + " 추천 여행지";
+
+            displayPlaces(filteredPlaces);
+        }
+
+
+        $(document).on("click", "[data-region]", function (event) {
+            event.preventDefault();
+
+            const region = $(this).data("region");
+            showRegion(region);
+        });
+
+        $("#place-list").on("click", "[data-action='favorite']", function () {
+            const name = $(this).data("name");
+            toggleFavorite(name);
+        });
+
+        function toggleFavorite(name) {
+
+            if (favorites.includes(name)) {
+
+                favorites = favorites.filter(item => item !== name);
+
+            }
+            else {
+
+                favorites.push(name);
+
+            }
+
+            localStorage.setItem(
+                "travelFavorites",
+                JSON.stringify(favorites)
+            );
+
+            showFavorites();
+
+            if (currentRegion === "검색") {
+                searchPlaces();
+            }
+            else {
+                showRegion(currentRegion);
+            }
+        }
+
+
+
+        function showFavorites() {
+
+            const list = document.getElementById("favorite-list");
+
+            list.innerHTML = "";
+
+            if (favorites.length === 0) {
+
+                list.innerHTML = "<li>저장한 여행지가 없습니다.</li>";
+
+                return;
+            }
+
+            favorites.forEach(name => {
+
+                list.innerHTML += `
+            <li>
+                ♥ ${name}
+
+                <button data-action="remove-favorite"
+                    data-name="${name}">
+                    삭제
+                </button>
+            </li>
+        `;
+            });
+        }
+
+        $("#favorite-list").on("click", "[data-action='remove-favorite']", function () {
+            const name = $(this).data("name");
+            toggleFavorite(name);
+        });
+
+        $("#search-button").on("click", function () {
+            searchPlaces();
+        });
+
+
+        function searchPlaces() {
+
+            const keyword = document.getElementById("search-input").value.trim();
+
+            if (keyword === "") {
+                alert("검색할 여행지 이름을 입력해주세요.");
+                return;
+            }
+
+            currentRegion = "검색";
+
+            document.getElementById("region-title").textContent =
+                "'" + keyword + "' 검색 결과";
+
+            const filteredPlaces = places.filter(place =>
+                place.name.includes(keyword) ||
+                place.description.includes(keyword) ||
+                place.region.includes(keyword)
+            );
+
+            displayPlaces(filteredPlaces);
+        }
+
+
+        showRegion("전체");
+        function displayPlaces(filteredPlaces) {
+
+            const container = document.getElementById("place-list");
+
+            container.innerHTML = "";
+
+            if (filteredPlaces.length === 0) {
+                container.innerHTML =
+                    "<p class='search-result'>검색 결과가 없습니다.</p>";
+                return;
+            }
+
+            filteredPlaces.forEach(place => {
+
+                const isFavorite = favorites.includes(place.name);
+
+                container.innerHTML += `
+            <div class="place-item">
+
+                <h3>${place.name}</h3>
+
+                <img
+                    src="${place.image}"
+                    alt="${place.name}"
+                    onerror="this.alt='이미지를 불러올 수 없습니다.'; this.style.display='none';"
+                >
+
+                <p>${place.description}</p>
+
+                <button class="favorite-button"
+                    data-action="favorite"
+                    data-name="${place.name}">
+
+                    ${isFavorite ? "♥ 저장됨" : "♡ 즐겨찾기"}
+
+                </button>
+
+            </div>
+        `;
+            });
+        }
+
+        showFavorites();
+
+
+    </script>
+
+
+
+</body>
+
+</html>
